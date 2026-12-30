@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For S</title>
+    <style>
+        /* تنسيقات عامة للصفحة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* إخفاء الصفحات غير النشطة */
+        .screen {
+            display: none;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 40px 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            margin-bottom: 15px;
+            font-size: 26px;
+            color: #e94560;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #f1f1f1;
+            margin-bottom: 25px;
+        }
+
+        /* تصميم حقل الباسورد والأزرار */
+        input[type="password"] {
+            width: 80%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        input[type="password"]:focus {
+            border-color: #e94560;
+        }
+
+        button {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #c8334d;
+            transform: scale(1.05);
+        }
+
+        #error-msg {
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* تنسيق صفحة الصور والكلام */
+        .gallery-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* ترتيب الصورة يم الكلام للشاشات الأكبر */
+        @media (min-width: 550px) {
+            .gallery-item {
+                flex-direction: row;
+                text-align: right;
+            }
+            .gallery-item img {
+                width: 45%;
+                max-height: 200px;
+            }
+            .gallery-text {
+                width: 55%;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. صفحة الباسورد -->
+    <div id="password-screen" class="screen active">
+        <h1>هلا وغلا</h1>
+        <p>هذي الصفحه محمميه...اكتبي كلمة السر حتى تشوفين الهديه</p>
+        <input type="password" id="password-input" placeholder="اكتبي الباسورد هنا...">
+        <br>
+        <button onclick="checkPassword()">دخول</button>
+        <p id="error-msg">الباسورد خطأ، حاولي مرة ثانية!</p>
+    </div>
+
+    <!-- 2. صفحة الكلام -->
+    <div id="message-screen" class="screen">
+        <h1>الى احلى صدفه صارت بحياتي </h1>
+        <p>
+            خاف اغثك يوم والله عليك اغار
+وتدري ناس اليوم ما تستر ، تشك
+انت ضحكة فرحه بحلوك الزغار 
+وكلها جذبه بعمري بس انت الصدگ <br>
+             <br>
+ 
+        </p>
+        <button onclick="goToGallery()">التالي ←</button>
+    </div>
+
+    <!-- 3. صفحة الصور والكلام -->
+    <div id="gallery-screen" class="screen">
+        <h1>ذكرياتنا</h1>
+        
+        <!-- صورة 1 -->
+        <div class="gallery-item">
+            <!-- بدل img1.jpg باسم صورتك -->
+            <img src="/images/img1.jpg" alt="صورة 1">
+            <div class="gallery-text">
+                بهذا اليوم شفتج وجنت كلش فرحان ورحت صورتلج هاي الصوره
+            </div>
+        </div>
+
+        <!-- صورة 2 -->
+        <div class="gallery-item">
+            <!-- بدل img2.jpg باسم صورتك -->
+            <img src="/images/img2.jpg" alt="صورة 2">
+            <div class="gallery-text">
+                الصوره الوحيد المحتفظ بيها وكل ما اشتاقلج اشوفها 
+            </div>
+        </div>
+
+        <!-- إذا تريد تضيف صور أكثر، انسخ الكود من gallery-item إلى إغلاقه وكرره -->
+    </div>
+
+    <script>
+        // --- عدّل الباسورد من هنا ---
+        const CORRECT_PASSWORD = "1229"; 
+
+        function checkPassword() {
+            const input = document.getElementById("password-input").value;
+            const errorMsg = document.getElementById("error-msg");
+
+            if (input === CORRECT_PASSWORD) {
+                // إخفاء صفحة الباسورد وإظهار صفحة الكلام
+                document.getElementById("password-screen").classList.remove("active");
+                document.getElementById("message-screen").classList.add("active");
+            } else {
+                errorMsg.style.display = "block";
+            }
+        }
+
+        // السماح بالضغط على Enter للدخول
+        document.getElementById("password-input").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+
+        function goToGallery() {
+            // إخفاء صفحة الكلام وإظهار صفحة الصور
+            document.getElementById("message-screen").classList.remove("active");
+            document.getElementById("gallery-screen").classList.add("active");
+        }
+    </script>
+
+</body>
+</html>
